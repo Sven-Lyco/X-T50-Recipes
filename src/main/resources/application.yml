@@ -32,7 +32,11 @@ app:
 
 server:
   port: 8080
-  forward-headers-strategy: native
+  request:
+    header:
+      forwarded:
+        # Behind Coolify/Traefik: let Tomcat apply the X-Forwarded-* headers
+        strategy: web-server
 
 logging:
   level:
