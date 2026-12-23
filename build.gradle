@@ -1,3 +1,13 @@
+buildscript {
+    dependencies {
+        constraints {
+            // Spring Boot Gradle plugin > commons-compress: GHSA-j288-q9x7-2f5v.
+            // Remove once the plugin brings 3.18.0 or newer itself.
+            classpath 'org.apache.commons:commons-lang3:3.18.0'
+        }
+    }
+}
+
 plugins {
     id 'java'
     id 'jacoco'
